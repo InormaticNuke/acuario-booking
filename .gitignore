@@ -1,0 +1,18 @@
+# ZIPs generados — no se commitean, los produce GitHub Actions
+*.zip
+
+# Claude Code (configuración local del editor)
+.claude/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# WordPress local de prueba
+wp-config.php

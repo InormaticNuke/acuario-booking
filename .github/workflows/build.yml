@@ -1,0 +1,48 @@
+name: Build & Release Plugin
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Leer versión del plugin
+        id: ver
+        run: |
+          VERSION=$(grep -m1 'Version:' acuario-booking.php | sed 's/.*Version: *//' | tr -d '[:space:]')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Versión detectada: $VERSION"
+
+      - name: Crear ZIP para WordPress
+        run: |
+          mkdir -p /tmp/pkg/acuario-booking
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='*.zip' \
+            ./ /tmp/pkg/acuario-booking/
+          cd /tmp/pkg
+          zip -r "$GITHUB_WORKSPACE/acuario-booking_v${{ steps.ver.outputs.version }}.zip" acuario-booking/
+          echo "ZIP creado: acuario-booking_v${{ steps.ver.outputs.version }}.zip"
+
+      - name: Publicar Release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ steps.ver.outputs.version }}"
+          name: "Acuario Booking v${{ steps.ver.outputs.version }}"
+          body: |
+            ## Acuario Booking v${{ steps.ver.outputs.version }}
+
+            Plugin listo para instalar en WordPress.
+
+            **Instalación:** Plugins → Añadir nuevo → Subir plugin → seleccionar el ZIP.
+          files: "acuario-booking_v${{ steps.ver.outputs.version }}.zip"
+          make_latest: true

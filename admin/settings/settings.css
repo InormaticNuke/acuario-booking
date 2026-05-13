@@ -1,0 +1,204 @@
+.acuario-settings-wrap h1 { margin-bottom: 4px; }
+.acuario-settings-desc { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+
+/* Layout dos columnas */
+.acuario-settings-layout {
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* ── Formulario ── */
+.acuario-settings-form-col {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Tabs */
+.acuario-tabs {
+    display: flex;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    overflow-x: auto;
+}
+.acuario-tab {
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    color: #64748b;
+    white-space: nowrap;
+    transition: all .15s;
+}
+.acuario-tab:hover  { color: #0f172a; background: #f1f5f9; }
+.acuario-tab--active { color: #0d9488; border-bottom-color: #0d9488; background: #fff; font-weight: 600; }
+
+/* Panels */
+.acuario-tab-panel { display: none; }
+.acuario-tab-panel--active { display: block; }
+
+.acuario-settings-section { padding: 20px; }
+.acuario-settings-section h3 { margin: 0 0 16px; font-size: 14px; font-weight: 600; color: #374151; }
+
+.acuario-field-row {
+    margin-bottom: 16px;
+}
+.acuario-field-row label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 5px;
+}
+.acuario-field-row input[type="text"],
+.acuario-field-row input[type="email"],
+.acuario-field-row textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #111;
+    box-sizing: border-box;
+    transition: border-color .2s;
+}
+.acuario-field-row input:focus,
+.acuario-field-row textarea:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13,148,136,.1);
+}
+.acuario-field-row textarea { resize: vertical; min-height: 70px; }
+.acuario-hint {
+    display: block;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* Color picker override */
+.acuario-field-row .wp-color-result { border-radius: 6px !important; }
+
+/* Variables bar */
+.acuario-vars-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: #64748b;
+}
+.acuario-var-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid #bae6fd;
+    transition: background .15s;
+}
+.acuario-var-chip:hover { background: #bae6fd; }
+
+/* Test email row */
+.acuario-test-email-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px dashed #d1d5db;
+    flex-wrap: wrap;
+}
+.acuario-test-email-row input {
+    flex: 1;
+    min-width: 180px;
+    padding: 6px 10px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 13px;
+}
+#acuario-test-result { font-size: 12px; }
+#acuario-test-result.success { color: #16a34a; }
+#acuario-test-result.error   { color: #dc2626; }
+
+/* Footer guardar */
+.acuario-settings-footer {
+    padding: 14px 20px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+#acuario-save-result { font-size: 13px; }
+#acuario-save-result.success { color: #16a34a; }
+#acuario-save-result.error   { color: #dc2626; }
+
+/* ── Preview ── */
+.acuario-settings-preview-col {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    position: sticky;
+    top: 32px;
+}
+.acuario-preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+.acuario-preview-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+}
+.acuario-preview-tabs {
+    display: flex;
+    gap: 4px;
+}
+.acuario-preview-tab {
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    color: #64748b;
+    transition: all .15s;
+}
+.acuario-preview-tab--active {
+    background: #0d9488;
+    color: #fff;
+    border-color: #0d9488;
+}
+.acuario-preview-loading {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #94a3b8;
+}
+.acuario-preview-frame {
+    width: 100%;
+    height: 600px;
+    border: none;
+    display: block;
+}

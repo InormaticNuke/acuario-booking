@@ -1,0 +1,311 @@
+.acuario-admin h1 { margin-bottom: 16px; }
+
+.acuario-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+.acuario-filters input[type="text"],
+.acuario-filters input[type="date"],
+.acuario-filters select {
+    height: 32px;
+    border-radius: 4px;
+    border: 1px solid #8c8f94;
+    padding: 0 8px;
+    font-size: 13px;
+}
+.acuario-filters input[type="text"] { min-width: 220px; }
+
+.acuario-table th, .acuario-table td { vertical-align: middle; }
+
+.acuario-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+.acuario-status--confirmada { background: #d1fae5; color: #065f46; }
+.acuario-status--pendiente  { background: #fef3c7; color: #92400e; }
+.acuario-status--cancelada  { background: #fee2e2; color: #991b1b; }
+
+.acuario-empty {
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #666;
+}
+
+.acuario-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+.acuario-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+.acuario-card h3 { margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+.acuario-card--full { grid-column: 1 / -1; margin-top: 0; }
+
+.acuario-detail-table { width: 100%; border-collapse: collapse; }
+.acuario-detail-table th,
+.acuario-detail-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+.acuario-detail-table th { width: 130px; color: #555; font-weight: 500; }
+
+/* ─── CALENDARIO ADMIN ────────────────────────── */
+.acuario-cal-admin h1 { margin-bottom: 12px; }
+
+.acuario-cal-nav-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+.acuario-cal-nav-bar h2 { margin: 0; font-size: 18px; font-weight: 600; }
+
+.acuario-cal-legend-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    align-items: center;
+}
+.acuario-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #555;
+    padding: 3px 10px 3px 6px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+.acuario-legend-item::before {
+    content: '';
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.acuario-legend-item--free::before    { background: #f0fdf4; border: 1px solid #4ade80; }
+.acuario-legend-item--partial::before { background: #fffbeb; border: 1px solid #f59e0b; }
+.acuario-legend-item--full::before    { background: #fee2e2; border: 1px solid #ef4444; }
+.acuario-legend-item--closed::before  { background: #f8fafc; border: 1px solid #e2e8f0; }
+
+/* Grid del mes */
+.acuario-month-grid {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.acuario-month-grid__header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+.acuario-month-grid__header span {
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.acuario-weekend-hdr { color: #cbd5e1 !important; }
+
+.acuario-month-grid__body {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+/* Celdas del día */
+.acuario-month-cell {
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    min-height: 110px;
+    padding: 6px 8px;
+    position: relative;
+    transition: background .15s;
+}
+.acuario-month-cell:nth-child(7n) { border-right: none; }
+
+.acuario-month-cell--empty    { background: #fafafa; }
+.acuario-month-cell--weekend  { background: #f8fafc; }
+.acuario-month-cell--closed   { background: #f8fafc; }
+.acuario-month-cell--free     { background: #fff; }
+.acuario-month-cell--partial  { background: #fffbeb; cursor: pointer; }
+.acuario-month-cell--full     { background: #fee2e2; cursor: pointer; }
+.acuario-month-cell--partial:hover { background: #fef3c7; }
+.acuario-month-cell--full:hover    { background: #fecaca; }
+.acuario-month-cell--past     { opacity: .6; }
+.acuario-month-cell--today .acuario-month-cell__day {
+    background: #0d9488;
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.acuario-month-cell__day {
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 4px;
+}
+.acuario-month-cell--weekend .acuario-month-cell__day,
+.acuario-month-cell--empty   .acuario-month-cell__day { color: #cbd5e1; }
+
+.acuario-month-cell__summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 5px;
+}
+.acuario-month-cell__count  { font-size: 11px; font-weight: 600; color: #374151; }
+.acuario-month-cell__people { font-size: 11px; color: #64748b; }
+.acuario-month-cell__free   { font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+
+/* Mini barras de bloques */
+.acuario-month-cell__blocks { display: flex; flex-direction: column; gap: 2px; }
+.acuario-block-bar {
+    height: 5px;
+    background: #f1f5f9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+.acuario-block-bar__fill { height: 100%; border-radius: 3px; transition: width .3s; }
+.acuario-block-bar--empty  .acuario-block-bar__fill { width: 0; }
+.acuario-block-bar--low    .acuario-block-bar__fill { background: #0d9488; }
+.acuario-block-bar--high   .acuario-block-bar__fill { background: #f59e0b; }
+.acuario-block-bar--full   .acuario-block-bar__fill { background: #ef4444; }
+
+/* Panel lateral del día */
+.acuario-day-panel {
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.acuario-day-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+.acuario-day-panel__header h3 { margin: 0; font-size: 15px; }
+.acuario-day-panel__close {
+    background: none;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 2px 10px;
+    cursor: pointer;
+    color: #64748b;
+    font-size: 14px;
+}
+.acuario-day-panel__body { padding: 16px; }
+.acuario-day-loading { color: #94a3b8; font-size: 13px; padding: 20px 0; text-align: center; }
+
+/* Timeline de bloques */
+.acuario-timeline { margin-bottom: 16px; }
+.acuario-timeline__row {
+    display: grid;
+    grid-template-columns: 80px 1fr 220px;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+.acuario-timeline__label { font-size: 12px; font-weight: 500; color: #64748b; }
+.acuario-timeline__track {
+    height: 20px;
+    background: #f1f5f9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.acuario-timeline__bar {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    min-width: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    transition: width .3s;
+}
+.acuario-timeline__bar--empty { background: #e2e8f0; }
+.acuario-timeline__bar--low   { background: #0d9488; }
+.acuario-timeline__bar--high  { background: #f59e0b; }
+.acuario-timeline__bar--full  { background: #ef4444; }
+.acuario-timeline__refs { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.acuario-ref-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    color: #0369a1;
+    border-radius: 20px;
+    font-size: 11px;
+    text-decoration: none;
+    font-weight: 500;
+}
+.acuario-ref-chip:hover { background: #e0f2fe; }
+
+/* Reservas del día */
+.acuario-day-booking {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+.acuario-day-booking--cancelada { opacity: .6; }
+.acuario-day-booking__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.acuario-day-booking__info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 6px;
+}
+.acuario-day-booking__blocks { display: flex; flex-wrap: wrap; gap: 4px; }
+.acuario-block-chip {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #ccfbf1;
+    color: #0f766e;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    border: 1px solid #99f6e4;
+}
